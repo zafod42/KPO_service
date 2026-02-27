@@ -1,0 +1,31 @@
+services:
+  database:
+    build: ./database
+    networks:
+      - book-network
+
+  backend:
+    build: ./backend 
+    ports:
+      - "8000:8000"  
+    links:
+      - "database:db"
+    depends_on:
+      - database
+    networks:
+      - book-network
+
+  my-angular-app:
+    build: ./frontend
+    ports:
+      - "4200:4200" 
+    links:
+      - "backend:backend"
+    networks:
+      - book-network
+    depends_on:
+      - database
+      - backend  # Ensure Angular starts after Flask is up
+networks:
+  book-network:
+

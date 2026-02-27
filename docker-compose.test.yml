@@ -1,0 +1,20 @@
+services:
+  database:
+    build: ./database
+    networks:
+      - book-network
+
+  backend:
+    build: ./backend 
+    ports:
+      - "8000:8000"  
+    links:
+      - "database:db"
+    depends_on:
+      - database
+    networks:
+      - book-network
+    command: ["pytest", "-v"]
+
+networks:
+  book-network:

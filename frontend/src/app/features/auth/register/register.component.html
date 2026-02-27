@@ -1,0 +1,53 @@
+<h2>Create New Account</h2>
+
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+  <div>
+    <label for="login">Username:</label>
+    <input type="text" id="login" formControlName="login" required>
+    <div *ngIf="login?.invalid && (login?.dirty || login?.touched)" class="error">
+      <div *ngIf="login?.hasError('required')">Username is required</div>
+      <div *ngIf="login?.hasError('minlength')">
+        Username must be at least 3 characters
+      </div>
+      <div *ngIf="login?.hasError('maxlength')">
+        Username must be less than 50 characters
+      </div>
+    </div>
+  </div>
+  
+  <div>
+    <label for="password">Password:</label>
+    <input type="password" id="password" formControlName="password" required>
+    <div *ngIf="password?.invalid && (password?.dirty || password?.touched)" class="error">
+      <div *ngIf="password?.hasError('required')">Password is required</div>
+      <div *ngIf="password?.hasError('minlength')">
+        Password must be at least 6 characters
+      </div>
+      <div *ngIf="password?.hasError('maxlength')">
+        Password must be less than 255 characters
+      </div>
+    </div>
+  </div>
+  
+  <div>
+    <label for="confirmPassword">Confirm Password:</label>
+    <input type="password" id="confirmPassword" formControlName="confirmPassword" required>
+    <div *ngIf="confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)" class="error">
+      <div *ngIf="confirmPassword?.hasError('required')">Please confirm your password</div>
+    </div>
+  </div>
+  
+  <button type="submit" [disabled]="registerForm.invalid">Register</button>
+  
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+  
+  <div *ngIf="successMessage" class="success">
+    {{ successMessage }}
+  </div>
+</form>
+
+<div>
+  Already have an account? <a routerLink="/login">Login here</a>
+</div>

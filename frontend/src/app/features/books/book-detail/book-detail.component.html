@@ -1,0 +1,24 @@
+<div *ngIf="isLoading" class="loading">Loading book details...</div>
+
+<div *ngIf="errorMessage" class="error">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="book && !isLoading" class="book-detail">
+  <button (click)="goBack()" class="back-button">← Back to Search</button>
+  
+  <h2>{{ book.title }}</h2>
+  
+  <div *ngIf="book.authors" class="authors">
+    <strong>Authors:</strong> {{ book.authors.join(', ') }}
+  </div>
+  
+  <div *ngIf="book.description" class="description">
+    <strong>Description:</strong> 
+    <p>{{ book.description }}</p>
+  </div>
+  
+  <button (click)="addToReadings()" class="add-button">
+    Add to My Readings
+  </button>
+</div>

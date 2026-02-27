@@ -1,0 +1,21 @@
+<nav>
+  <ul>
+    <li><a routerLink="/" routerLinkActive="active">Home</a></li>
+    <li><a routerLink="/books" routerLinkActive="active">Search Books</a></li>
+    <li><a routerLink="/readings" routerLinkActive="active">My Readings</a></li>
+  </ul>
+  
+  <div *ngIf="authService.isAuthenticated(); else authLinks">
+    <button (click)="logout()">Logout</button>
+  </div>
+  <ng-template #authLinks>
+    <div>
+      <a routerLink="/login">Login</a> | 
+      <a routerLink="/register">Register</a>
+    </div>
+  </ng-template>
+</nav>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

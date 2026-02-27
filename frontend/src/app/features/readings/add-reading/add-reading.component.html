@@ -1,0 +1,12 @@
+<form [formGroup]="readingForm" (ngSubmit)="onSubmit()">
+  <label>
+    Read Date (optional):
+    <input type="date" formControlName="read_date">
+  </label>
+  
+  <button type="submit">Add to Readings</button>
+  
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+</form>

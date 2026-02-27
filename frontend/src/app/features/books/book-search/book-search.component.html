@@ -1,0 +1,25 @@
+<div>
+  <input 
+    type="text" 
+    [(ngModel)]="query" 
+    placeholder="Search books..."
+  >
+  <input 
+    type="number" 
+    [(ngModel)]="maxResults" 
+    min="1" 
+    max="50"
+  >
+  <button (click)="search()">Search</button>
+</div>
+
+<div *ngIf="errorMessage" class="error">
+  {{ errorMessage }}
+</div>
+
+<ul>
+  <li *ngFor="let book of books">
+    <a [routerLink]="['/books', book.id]">{{ book.title }}</a>
+    <button [routerLink]="['/readings/add', book.id]">Add to Readings</button>
+  </li>
+</ul>

@@ -1,0 +1,15 @@
+<h2>My Readings</h2>
+
+<div *ngIf="errorMessage" class="error">
+  {{ errorMessage }}
+</div>
+
+<ul>
+  <li *ngFor="let reading of readings">
+    <div *ngIf="books[reading.book_id]">
+      <h3>{{ books[reading.book_id].title }}</h3>
+      <p>Read on: {{ reading.read_date || 'Not specified' }}</p>
+      <button (click)="deleteReading(reading.id)">Remove</button>
+    </div>
+  </li>
+</ul>
